@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ストレッチ進捗・自動連携</title>
+    <style>
+        body { font-family: sans-serif; background: #fdfdfd; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        h1 { text-align: center; font-size: 1.3rem; color: #444; margin-bottom: 25px; }
+        .item { display: flex; align-items: center; padding: 18px; border-bottom: 1px solid #fafafa; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .item:hover { background: #f0f7ff; }
+        input[type="checkbox"] { transform: scale(1.5); margin-right: 15px; cursor: pointer; }
+        label { cursor: pointer; font-size: 1rem; flex-grow: 1; display: block; width: 100%; }
+        .checked-label { text-decoration: line-through; color: #aaa; }
+        .hint { font-size: 0.8rem; color: #888; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 ストレッチ記録 (自動連携)</h1>
+    
+    <div id="list">
+        <div class="item"><input type="checkbox" id="ex0" onchange="handleCheck(this, '1. ももあげ')"><label for="ex0" id="label0">1. ももあげ</label></div>
+        <div class="item"><input type="checkbox" id="ex1" onchange="handleCheck(this, '2. かかとあげ')"><label for="ex1" id="label1">2. かかとあげ</label></div>
+        <div class="item"><input type="checkbox" id="ex2" onchange="handleCheck(this, '3. ひざ裏のばし(片)')"><label for="ex2" id="label2">3. ひざ裏のばし(片)</label></div>
+        <div class="item"><input type="checkbox" id="ex3" onchange="handleCheck(this, '4. ひざ裏のばし(両)')"><label for="ex3" id="label3">4. ひざ裏のばし(両)</label></div>
+        <div class="item"><input type="checkbox" id="ex4" onchange="handleCheck(this, '5. 立位で前屈')"><label for="ex4" id="label4">5. 立位で前屈</label></div>
+        <div class="item"><input type="checkbox" id="ex5" onchange="handleCheck(this, '6. あしあげ(立位)')"><label for="ex5" id="label5">6. あしあげ(立位)</label></div>
+        <div class="item"><input type="checkbox" id="ex6" onchange="handleCheck(this, '7. 背伸び運動')"><label for="ex6" id="label6">7. 背伸び運動</label></div>
+        <div class="item"><input type="checkbox" id="ex7" onchange="handleCheck(this, '8. スクワット')"><label for="ex7" id="label7">8. スクワット</label></div>
+        <div class="item"><input type="checkbox" id="ex8" onchange="handleCheck(this, '9. つかまり立ち')"><label for="ex8" id="label8">9. つかまり立ち</label></div>
+        <div class="item"><input type="checkbox" id="ex9" onchange="handleCheck(this, '10. 直線歩行')"><label for="ex9" id="label9">10. 直線歩行</label></div>
+        <div class="item"><input type="checkbox" id="ex10" onchange="handleCheck(this, '11. 棒ストレッチ')"><label for="ex10" id="label10">11. 棒ストレッチ</label></div>
+    </div>
+
+    <p class="hint">チェックを入れるとGoogleカレンダーが開きます</p>
+</div>
+
+<script>
+    function handleCheck(checkbox, name) {
+        const labelId = 'label' + checkbox.id.replace('ex', '');
+        const label = document.getElementById(labelId);
+        
+        if (checkbox.checked) {
+            label.classList.add('checked-label');
+
+            const now = new Date();
+            const timeStr = now.getHours() + ":" + ("0" + now.getMinutes()).slice(-2);
+            const title = encodeURIComponent("【完了】" + name);
+            const details = encodeURIComponent(timeStr + "に実施しました。");
+            
+            const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}`;
+            
+            // 0.3秒だけ待ってから開く
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 300);
+
+        } else {
+            label.classList.remove('checked-label');
+        }
+    }
+</script>
+
+</body>
+</html>
